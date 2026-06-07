@@ -1,0 +1,85 @@
+{% extends "portal_layout.html" %}
+{% block title %}Employee Dashboard - AttendIQ{% endblock %}
+{% set portal_role = "Employee Portal" %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = employee_initials %}
+{% set logout_url = url_for('employee_logout') %}
+
+{% block page_title %}Welcome, {{ session.user_name.split()[0] }}{% endblock %}
+{% block page_subtitle %}Your attendance for {{ today }}{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{{ url_for('employee_dashboard') }}" class="nav-item active">Dashboard</a>
+<a href="{{ url_for('employee_scan') }}" class="nav-item">Scan Badge</a>
+<a href="{{ url_for('employee_history') }}" class="nav-item">History</a>
+{% endblock %}
+
+{% block portal_content %}
+<div class="employee-status-card {% if record and record.check_in_time %}status-present{% else %}status-absent{% endif %}">
+  <div class="status-icon">{% if record and record.check_in_time %}+{% else %}o{% endif %}</div>
+  <div>
+    <h2>{% if record and record.check_in_time %}Present Today{% else %}Not Checked In{% endif %}</h2>
+    <p class="status-date">{{ today }} - {{ department }}{% if job_title %} - {{ job_title }}{% endif %}</p>
+  </div>
+</div>
+
+<div class="stats-grid stats-grid-sm">
+  <div class="stat-card">
+    <span class="stat-label">Check In</span>
+    <span class="stat-value mono">{{ record.check_in_time if record and record.check_in_time else '-' }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Check Out</span>
+    <span class="stat-value mono">{{ record.check_out_time if record and record.check_out_time else '-' }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Employee ID</span>
+    <span class="stat-value mono">{{ session.emp_code }}</span>
+  </div>
+</div>
+
+<section class="panel id-preview-panel">
+  <h2>Your Employee Badge</h2>
+  <p class="muted">Show this QR at the office scanner for check-in and check-out.</p>
+  <div class="my-id-card">
+    <div class="id-card-face">
+      <div class="id-card-header">AttendIQ Employee Badge</div>
+      <div class="id-card-body">
+        <div class="id-avatar">
+          {% if photo_url %}
+          <img src="{{ photo_url }}" alt="{{ session.user_name }}" class="id-photo">
+          {% else %}
+          {{ employee_initials }}
+          {% endif %}
+        </div>
+        <div>
+          <strong>{{ session.user_name }}</strong>
+          <span>{{ session.emp_code }}</span>
+        </div>
+      </div>
+      <code class="id-code">{{ badge_code }}</code>
+    </div>
+    <div id="myQr" class="id-qr"></div>
+  </div>
+  <a href="{{ url_for('employee_scan') }}" class="btn btn-secondary btn-block">Go to Scanner</a>
+</section>
+{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+{% endblock %}
+
+{% block portal_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  new QRCode(document.getElementById('myQr'), {
+    text: '{{ badge_code }}',
+    width: 140,
+    height: 140,
+    colorDark: '#0f172a',
+    colorLight: '#ffffff',
+  });
+});
+</script>
+{% endblock %}

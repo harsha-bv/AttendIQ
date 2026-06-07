@@ -1,0 +1,5 @@
+<a href="{{ url_for('manager_dashboard') }}" class="nav-item{% if active == 'dashboard' %} active{% endif %}">Dashboard</a>
+<a href="{{ url_for('manager_scanner') }}" class="nav-item{% if active == 'scanner' %} active{% endif %}">Badge Scanner</a>
+<a href="{{ url_for('manager_attendance') }}" class="nav-item{% if active == 'attendance' %} active{% endif %}">Attendance</a>
+<a href="{{ url_for('manager_employees') }}" class="nav-item{% if active == 'employees' %} active{% endif %}">Employees</a>
+<a href="{{ url_for('manager_add_employee') }}" class="nav-item{% if active == 'add_employee' %} active{% endif %}">Add Employee</a>

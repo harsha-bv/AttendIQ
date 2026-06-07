@@ -1,0 +1,29 @@
+{% extends "auth_layout.html" %}
+{% block title %}Company Setup - AttendIQ{% endblock %}
+{% block auth_heading %}Welcome{% endblock %}
+{% block auth_sub %}Create your company manager account (one per company){% endblock %}
+
+{% block auth_content %}
+<h1>Company setup</h1>
+<p class="muted">No manager account exists yet. Create one to add employees and view attendance.</p>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<form method="post" class="form" action="{{ url_for('manager_setup') }}">
+  <label class="field">
+    <span>Your name</span>
+    <input type="text" name="name" required placeholder="Jane Manager">
+  </label>
+  <label class="field">
+    <span>Company name</span>
+    <input type="text" name="company_name" value="My Company" required>
+  </label>
+  <label class="field">
+    <span>Work email</span>
+    <input type="email" name="email" required placeholder="manager@company.com" autocomplete="username">
+  </label>
+  <label class="field">
+    <span>Password (min 6 characters)</span>
+    <input type="password" name="password" required minlength="6" autocomplete="new-password">
+  </label>
+  <button type="submit" class="btn btn-primary btn-block">Create account &amp; open dashboard</button>
+</form>
+{% endblock %}

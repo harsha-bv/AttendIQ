@@ -1,0 +1,22 @@
+{% extends "auth_layout.html" %}
+{% block title %}Employee Login - AttendIQ{% endblock %}
+{% block auth_heading %}Employee portal{% endblock %}
+{% block auth_sub %}Check in, view your badge, and see attendance history{% endblock %}
+
+{% block auth_content %}
+<h1>Employee sign in</h1>
+<p class="muted">Use the work email and password from your manager (default is often <code>employee123</code> if not changed).</p>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<form method="post" class="form" action="{{ url_for('employee_login') }}">
+  <label class="field">
+    <span>Work email</span>
+    <input type="email" name="email" required placeholder="you@company.com" autocomplete="username">
+  </label>
+  <label class="field">
+    <span>Password</span>
+    <input type="password" name="password" required autocomplete="current-password">
+  </label>
+  <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+</form>
+<p class="auth-footer"><a href="/">Back to home</a></p>
+{% endblock %}

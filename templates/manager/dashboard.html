@@ -1,0 +1,72 @@
+{% extends "portal_layout.html" %}
+{% block title %}Manager Dashboard - AttendIQ{% endblock %}
+{% set portal_role = "Manager - " ~ company_name %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = "MG" %}
+{% set logout_url = url_for('manager_logout') %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Team attendance for {{ today }}{% endblock %}
+
+{% block sidebar_nav %}
+{% set active = 'dashboard' %}
+{% include 'manager/includes/nav.html' %}
+{% endblock %}
+
+{% block portal_content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-label">Total Employees</span>
+    <span class="stat-value" id="statTotalEmployees">{{ stats.total_employees }}</span>
+  </div>
+  <div class="stat-card stat-success">
+    <span class="stat-label">Present Today</span>
+    <span class="stat-value" id="statPresentToday">{{ stats.present_today }}</span>
+  </div>
+  <div class="stat-card stat-info">
+    <span class="stat-label">Checked Out</span>
+    <span class="stat-value" id="statCheckedOut">{{ stats.checked_out }}</span>
+  </div>
+  <div class="stat-card stat-warn">
+    <span class="stat-label">Absent</span>
+    <span class="stat-value" id="statAbsentToday">{{ stats.absent_today }}</span>
+  </div>
+</div>
+
+<div class="panel-row">
+  <section class="panel panel-grow">
+    <div class="panel-head">
+      <h2>Today's Check-ins</h2>
+      <a href="{{ url_for('manager_scanner') }}" class="btn btn-primary btn-sm">Open Scanner</a>
+    </div>
+    <div id="todayList" class="attendance-list">
+      <p class="muted loading">Loading...</p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Quick Actions</h2>
+    <div class="quick-actions">
+      <a href="{{ url_for('manager_scanner') }}" class="action-tile">
+        <span>QR</span>
+        <strong>Scan Badge</strong>
+        <small>Check-in / Check-out</small>
+      </a>
+      <a href="{{ url_for('manager_attendance') }}" class="action-tile">
+        <span>AT</span>
+        <strong>View Attendance</strong>
+        <small>Full log for today</small>
+      </a>
+      <a href="{{ url_for('manager_employees') }}" class="action-tile">
+        <span>ID</span>
+        <strong>Employee Badges</strong>
+        <small>QR codes &amp; IDs</small>
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block portal_scripts %}
+<script src="{{ url_for('static', filename='js/manager.js') }}"></script>
+{% endblock %}

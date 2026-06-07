@@ -1,0 +1,103 @@
+{% extends "portal_layout.html" %}
+{% block title %}Add Employee - AttendIQ{% endblock %}
+{% set portal_role = "Manager Portal" %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = "MG" %}
+{% set logout_url = url_for('manager_logout') %}
+
+{% block page_title %}Add Employee{% endblock %}
+{% block page_subtitle %}Creates account + employee badge with QR code{% endblock %}
+
+{% block sidebar_nav %}
+{% set active = 'add_employee' %}
+{% include 'manager/includes/nav.html' %}
+{% endblock %}
+
+{% block portal_content %}
+{% if created %}
+<section class="panel success-panel">
+  <h2>Employee created</h2>
+  <p><strong>{{ created.name }}</strong> - {{ created.emp_code }} - {{ created.department }}{% if created.job_title %} - {{ created.job_title }}{% endif %}</p>
+  <p class="muted">Login: <code>{{ created.email }}</code> - Password: <code>{{ created.password }}</code></p>
+
+  <div class="qr-success-card">
+    <div class="id-card-face">
+      <div class="id-card-header">AttendIQ Employee Badge</div>
+      <div class="id-card-body">
+        <div class="id-avatar">
+          {% if created.photo_url %}
+          <img src="{{ created.photo_url }}" alt="{{ created.name }}" class="id-photo">
+          {% else %}
+          {{ created.initials }}
+          {% endif %}
+        </div>
+        <div>
+          <strong>{{ created.name }}</strong>
+          <span>{{ created.emp_code }}</span>
+        </div>
+      </div>
+      <code class="id-code">{{ created.badge_code }}</code>
+    </div>
+    <div class="qr-download-block">
+      <img src="{{ url_for('qr_image', badge_code=created.badge_code) }}" alt="QR Code" width="180" height="180">
+      <p class="muted">Scan this QR at the office kiosk</p>
+      <a href="{{ url_for('qr_image', badge_code=created.badge_code) }}" download="badge-{{ created.emp_code }}.png" class="btn btn-primary btn-sm">Download QR PNG</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">Print Badge</button>
+    </div>
+  </div>
+
+  <div class="form-actions" style="margin-top:1.5rem">
+    <a href="{{ url_for('manager_add_employee') }}" class="btn btn-secondary">Add Another</a>
+    <a href="{{ url_for('manager_employees') }}" class="btn btn-ghost">View All Employees</a>
+  </div>
+</section>
+{% else %}
+<section class="panel">
+  {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="form form-grid">
+    <label class="field">
+      <span>Full name *</span>
+      <input type="text" name="name" placeholder="Priya Sharma" required>
+    </label>
+    <label class="field">
+      <span>Work email *</span>
+      <input type="email" name="email" placeholder="priya@company.com" required>
+    </label>
+    <label class="field">
+      <span>Employee ID *</span>
+      <input type="text" name="emp_code" class="mono" value="{{ suggested_code }}" required>
+      <small class="field-hint">Suggested: {{ suggested_code }}</small>
+    </label>
+    <label class="field">
+      <span>Department</span>
+      <input type="text" name="department" placeholder="Engineering" value="General">
+    </label>
+    <label class="field">
+      <span>Job title</span>
+      <input type="text" name="job_title" placeholder="Software Engineer">
+    </label>
+    <label class="field field-full">
+      <span>Profile photo (on badge)</span>
+      <input type="file" name="photo" accept="image/png,image/jpeg,image/webp,image/gif">
+    </label>
+    <label class="field field-full">
+      <span>Password</span>
+      <input type="text" name="password" placeholder="Default: employee123" value="employee123">
+    </label>
+    <div class="field field-full">
+      <button type="submit" class="btn btn-primary">Create employee &amp; generate badge</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel info-panel">
+  <h3>Badge QR code</h3>
+  <ol class="tips-list">
+    <li>System creates a code like <code>BADGE-EMP006-A3F1</code> from employee ID + random hex.</li>
+    <li>The QR encodes that exact string - the scanner looks it up in the database.</li>
+    <li>Print on employee badges or display on phone for testing.</li>
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

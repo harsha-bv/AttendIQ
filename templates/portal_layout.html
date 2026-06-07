@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body_class %}page-portal{% endblock %}
+
+{% block body %}
+<div class="portal-shell">
+  <aside class="sidebar">
+    <a href="/" class="logo sidebar-logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">Attend<span class="accent">IQ</span></span>
+    </a>
+    <p class="portal-role">{{ portal_role }}</p>
+    <nav class="sidebar-nav">
+      {% block sidebar_nav %}{% endblock %}
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar">{{ user_initials }}</div>
+      <div>
+        <strong>{{ user_name }}</strong>
+        <small>{{ user_email }}</small>
+      </div>
+      <a href="{{ logout_url }}" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </aside>
+  <main class="portal-main">
+    <header class="portal-header">
+      <div>
+        <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+        <p class="page-subtitle">{% block page_subtitle %}{% endblock %}</p>
+      </div>
+      <div class="header-clock" id="liveClock"></div>
+    </header>
+    {% block portal_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+{% block portal_scripts %}{% endblock %}
+{% endblock %}

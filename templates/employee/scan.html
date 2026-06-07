@@ -1,0 +1,63 @@
+{% extends "portal_layout.html" %}
+{% block title %}Scan Badge - AttendIQ{% endblock %}
+{% set portal_role = "Employee Portal" %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = session.user_name[:2]|upper %}
+{% set logout_url = url_for('employee_logout') %}
+
+{% block page_title %}Scan Your Badge{% endblock %}
+{% block page_subtitle %}Check in or check out for today{% endblock %}
+
+{% block sidebar_nav %}
+<a href="{{ url_for('employee_dashboard') }}" class="nav-item">Dashboard</a>
+<a href="{{ url_for('employee_scan') }}" class="nav-item active">Scan Badge</a>
+<a href="{{ url_for('employee_history') }}" class="nav-item">History</a>
+{% endblock %}
+
+{% block portal_content %}
+<div class="scanner-layout">
+  <section class="panel scanner-panel">
+    <div class="scan-mode-tabs">
+      <button type="button" class="tab active" data-action="check_in">Check In</button>
+      <button type="button" class="tab" data-action="check_out">Check Out</button>
+    </div>
+    <div id="qr-reader" class="qr-reader"></div>
+    <label class="camera-select-label" for="cameraSelect">Webcam / camera</label>
+    <select id="cameraSelect" class="camera-select" aria-label="Select camera"></select>
+    <p class="scan-hint">The laptop camera starts automatically; point it at your badge QR code</p>
+    <button type="button" id="cameraToggle" class="btn btn-primary btn-block">Start Camera</button>
+    <button type="button" id="quickScan" class="btn btn-secondary btn-block" data-code="{{ session.badge_code }}">
+      Quick Scan My Badge
+    </button>
+    <div class="manual-scan">
+      <label>Manual badge code</label>
+      <div class="input-row">
+        <input type="text" id="manualCode" placeholder="BADGE-EMP001-A7F2" class="mono" value="{{ session.badge_code }}">
+        <button type="button" id="manualSubmit" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel scan-result-panel">
+    <h2>Result</h2>
+    <div id="scanResult" class="scan-result idle">
+      <div class="scan-result-icon">...</div>
+      <p>Ready to scan...</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+{% endblock %}
+
+{% block portal_scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+<script>
+document.getElementById('quickScan')?.addEventListener('click', () => {
+  const code = document.getElementById('quickScan').dataset.code;
+  if (code && window.AttendIQScanner) AttendIQScanner.processScan(code);
+});
+</script>
+{% endblock %}

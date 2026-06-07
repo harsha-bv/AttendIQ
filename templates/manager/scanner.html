@@ -1,0 +1,54 @@
+{% extends "portal_layout.html" %}
+{% block title %}Badge Scanner - AttendIQ{% endblock %}
+{% set portal_role = "Manager Portal" %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = "MG" %}
+{% set logout_url = url_for('manager_logout') %}
+
+{% block page_title %}Employee Badge Scanner{% endblock %}
+{% block page_subtitle %}Scan employee ID badges for check-in or check-out{% endblock %}
+
+{% block sidebar_nav %}
+{% set active = 'scanner' %}
+{% include 'manager/includes/nav.html' %}
+{% endblock %}
+
+{% block portal_content %}
+<div class="scanner-layout">
+  <section class="panel scanner-panel">
+    <div class="scan-mode-tabs">
+      <button type="button" class="tab active" data-action="check_in">Check In</button>
+      <button type="button" class="tab" data-action="check_out">Check Out</button>
+    </div>
+    <div id="qr-reader" class="qr-reader"></div>
+    <label class="camera-select-label" for="cameraSelect">Webcam / camera</label>
+    <select id="cameraSelect" class="camera-select" aria-label="Select camera"></select>
+    <p class="scan-hint">The laptop camera starts automatically; scan the QR on the employee badge</p>
+    <button type="button" id="cameraToggle" class="btn btn-primary btn-block">Start Camera</button>
+    <div class="manual-scan">
+      <label>Or enter badge code manually</label>
+      <div class="input-row">
+        <input type="text" id="manualCode" placeholder="e.g. BADGE-EMP001-A7F2" class="mono">
+        <button type="button" id="manualSubmit" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel scan-result-panel">
+    <h2>Scan Result</h2>
+    <div id="scanResult" class="scan-result idle">
+      <div class="scan-result-icon">...</div>
+      <p>Waiting for badge scan...</p>
+    </div>
+    <div id="recentScans" class="recent-scans"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+{% endblock %}
+
+{% block portal_scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

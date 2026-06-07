@@ -1,0 +1,5 @@
+AttendIQ database: MySQL (root@127.0.0.1/attendiq)
+Warning: MYSQL_PASSWORD is empty in .env - connection may fail.
+Open AttendIQ at http://localhost:5000
+ * Serving Flask app 'app'
+ * Debug mode: on

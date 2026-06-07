@@ -1,0 +1,3 @@
+response =input("do you like food(Y/N):")
+if(response=="y"):
+  print("have food")

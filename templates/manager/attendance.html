@@ -1,0 +1,46 @@
+{% extends "portal_layout.html" %}
+{% block title %}Attendance - AttendIQ{% endblock %}
+{% set portal_role = "Manager Portal" %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = "MG" %}
+{% set logout_url = url_for('manager_logout') %}
+
+{% block page_title %}Employee Attendance{% endblock %}
+{% block page_subtitle %}Today's check-ins and check-outs (manager view){% endblock %}
+
+{% block sidebar_nav %}
+{% set active = 'attendance' %}
+{% include 'manager/includes/nav.html' %}
+{% endblock %}
+
+{% block portal_content %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>Today's Attendance</h2>
+    <span id="attendanceDate" class="badge"></span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table" id="attendanceTable">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>ID</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Check In</th>
+          <th>Check Out</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceBody">
+        <tr><td colspan="7" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block portal_scripts %}
+<script src="{{ url_for('static', filename='js/manager.js') }}"></script>
+{% endblock %}

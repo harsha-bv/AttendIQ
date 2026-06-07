@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <div class="auth-visual">
+    <a href="/" class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">Attend<span class="accent">IQ</span></span>
+    </a>
+    <h2>{% block auth_heading %}Smart attendance{% endblock %}</h2>
+    <p>{% block auth_sub %}Company manager &amp; employee portals{% endblock %}</p>
+    <div class="auth-clock" id="liveClock"></div>
+  </div>
+  <div class="auth-card">
+    {% block auth_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+{% endblock %}

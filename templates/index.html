@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}AttendIQ - Company Attendance{% endblock %}
+{% block body_class %}page-landing{% endblock %}
+
+{% block body %}
+<div class="landing-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<nav class="nav-landing">
+  <a href="/" class="logo">
+    <span class="logo-icon">AI</span>
+    <span class="logo-text">Attend<span class="accent">IQ</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">Company Attendance</div>
+  <h1>Workforce attendance made <span class="gradient-text">simple</span></h1>
+  <p class="hero-sub">
+    Scan employee badges, record check-in and check-out with live timestamps,
+    and let your manager view team attendance from one dashboard.
+  </p>
+  <div class="hero-actions">
+    <a href="{{ url_for('manager_login') }}" class="btn btn-primary btn-lg">
+      <span class="btn-icon">M</span> Manager Portal
+    </a>
+    <a href="{{ url_for('employee_login') }}" class="btn btn-secondary btn-lg">
+      <span class="btn-icon">E</span> Employee Portal
+    </a>
+  </div>
+  <div class="hero-clock" id="liveClock"></div>
+</header>
+
+<section id="features" class="section features-grid">
+  <article class="feature-card">
+    <div class="feature-icon">QR</div>
+    <h3>Badge Scanning</h3>
+    <p>Scan QR codes on employee badges via webcam or enter the badge code manually.</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">IN</div>
+    <h3>Real-Time Timestamps</h3>
+    <p>Every check-in and check-out is stamped with the current date and exact time.</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">DB</div>
+    <h3>Manager Dashboard</h3>
+    <p>Managers see who is in, who left, and full attendance records for the team.</p>
+  </article>
+  <article class="feature-card">
+    <div class="feature-icon">OK</div>
+    <h3>Separate Portals</h3>
+    <p>One manager account and employee self-service - roles stay clearly separated.</p>
+  </article>
+</section>
+
+<section id="how" class="section how-section">
+  <h2 class="section-title">How it works</h2>
+  <ol class="steps">
+    <li><strong>Manager</strong> sets up the company and adds employees with badge QR codes.</li>
+    <li><strong>Employees</strong> scan their badge at the kiosk or use the employee portal.</li>
+    <li><strong>Check in</strong> - attendance is saved with today's date and time.</li>
+    <li><strong>Manager</strong> reviews live attendance and history on the dashboard.</li>
+  </ol>
+</section>
+
+<footer class="footer-landing">
+  <p>&copy; 2026 AttendIQ - Company Attendance Management</p>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+{% endblock %}

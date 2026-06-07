@@ -1,0 +1,38 @@
+{% extends "portal_layout.html" %}
+{% block title %}Employees - AttendIQ{% endblock %}
+{% set portal_role = "Manager Portal" %}
+{% set user_name = session.user_name %}
+{% set user_email = session.user_email %}
+{% set user_initials = "MG" %}
+{% set logout_url = url_for('manager_logout') %}
+
+{% block page_title %}Employees &amp; Badges{% endblock %}
+{% block page_subtitle %}Badge QR codes for attendance scanning{% endblock %}
+
+{% block sidebar_nav %}
+{% set active = 'employees' %}
+{% include 'manager/includes/nav.html' %}
+{% endblock %}
+
+{% block portal_content %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>All Employees</h2>
+    <div class="panel-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="printAllCardsBtn">Print ID Cards</button>
+      <a href="{{ url_for('manager_add_employee') }}" class="btn btn-primary btn-sm">+ Add Employee</a>
+    </div>
+  </div>
+  <div id="employeeCards" class="id-card-grid">
+    <p class="muted loading">Loading employees...</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+{% endblock %}
+
+{% block portal_scripts %}
+<script src="{{ url_for('static', filename='js/manager.js') }}"></script>
+{% endblock %}
